@@ -1,19 +1,21 @@
 # ECE2112 PA #4 | DOCUMENTATION
 
-**After downloading the file, it is placed within the same directory as the jupyter notebook named `"ECE2112_PA4"`. **
+**After downloading the file, it is placed within the same directory as the jupyter notebook named `"ECE2112_PA4"`.**
 
 
 **ECE BOARD EXAM PROBLEM:**
+
 **Using data wrangling and data visualization technique with storytelling, analyze the data and present different (i) data frames; and (ii) visuals using the dataset given.**
 
 **DATA WRANGLING**
 
-**8&nbsp;&nbsp;&nbsp;&nbsp;1. Create the following data frames based on the format provided:  **
-**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example: Vis = [“Name”, “Gender”, “Track”, “Math<70”]; hometown is constant as Visayas**
+**&nbsp;&nbsp;&nbsp;&nbsp;1. Create the following data frames based on the format provided:**
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
-**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+**Example: Vis = [“Name”, “Gender”, “Track”, “Math<70”]; hometown is constant as Visayas**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 **Output:**
-
 | Name   | Gender |   Track |   Math |
 |---:|:------------------|------:|------:|
 | S4 | Male | Instrumentation | 65 |
@@ -197,6 +199,33 @@ plotter('Hometown')
 
 
 
+**Does chosen track in college, gender, or hometown contributes to a higher average score?** 
+
+**1. Average Grades by Gender** 
+
+From bar chart:
+- Female students `(81)` have a slightly higher average grade than Male students `(76)`.
+
+▸ This suggests that gender has some influence, with females performing a bit better overall.
+
+
+**2. Average Grades by Track** 
+
+From the bar chart:
+- Microelectronics students `(81)` have the highest average grades.
+- Communication students `(77)` come next.
+- Instrumentation students `(75)` have the lowest average grades.
+▸ Which indicates that the chosen track contributes to performance, with Microelectronics students tending to do better.
+
+
+**3. Average by Hometown**
+
+From the bar chart:
+- Luzon students `(81)` score the highest.
+- Visayas students `(76)` are in the middle.
+- Mindanao students `(73)` have the lowest average.
+
+▸ Which suggests that hometown plays a role, with Luzon students achieving slightly higher scores on average.
 
 
 
