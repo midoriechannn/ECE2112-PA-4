@@ -132,18 +132,20 @@ Mindy
 ```
 # Creates a plotter function for avoiding the repetition
 def plotter(column):
-    # Setting the figure's size into 5x6
+    # Group by the chosen column and calculate average
+    avg_by_column = df.groupby(column)['Average'].mean()
+    
+    # Setting the figure's size
     plt.figure(figsize=(5,6))
     
-    # Creates a bar graph with df[column] in the x-axis and df['Average'] in the y-axis
-    plt.bar(df[column], df['Average'])
+    # Creates a bar graph
+    plt.bar(avg_by_column.index, avg_by_column.values)
     
     # Labels for the graph
     plt.title('Average Grades by ' + column)
-
-    # Labels for the plot's y-axis
     plt.ylabel('Average Grade')
-
+    plt.xlabel(column)
+    
     # Displays the plot
     plt.show()
 
@@ -154,78 +156,84 @@ plotter('Gender')
 plotter('Track')
 
 # Function call to create a plot by 'Hometown'
-plotter('Hometown')
+plotter('Hometown') 
 ```
 
-▸ Defines a function `plotter(column)`
-  This function is made to avoid repeating code when creating multiple bar graphs.
+▸ **Defines a function `plotter(column)`**
+This function avoids repeating code when creating bar graphs of **average grades grouped by a chosen column** (like Gender, Track, or Hometown).
 
-▸ `plt.figure(figsize=(5,6))`
 
-  Sets the size of the graph to 5 inches wide and 6 inches tall.
+▸ **`avg_by_column = df.groupby(column)['Average'].mean()`**
+Groups the DataFrame `df` by the chosen column (e.g., Gender),
+then calculates the **mean of the "Average" column** for each group.
 
-▸ `plt.bar(df[column], df['Average'])`
 
-  Creates a bar chart where:
+▸ **`plt.figure(figsize=(5,6))`**
+Sets the graph size to **5 inches wide and 6 inches tall**.
 
-    The x-axis shows the values from df[column] (like Gender, Track, or Hometown).
 
-    The y-axis shows the Average grades from df['Average'].
+▸ **`plt.bar(avg_by_column.index, avg_by_column.values)`**
+Creates a bar chart where:
 
-▸ `plt.title('Average Grades by ' + column)`
+* **X-axis** = the unique values of the chosen column (like Male/Female, STEM/ABM, etc.).
+* **Y-axis** = the mean of the "Average" grades for each group.
 
-  Adds a title to the graph, showing what category is being compared.
 
-▸ `plt.ylabel('Average Grade')`
+▸ **`plt.title('Average Grades by ' + column)`**
+Adds a title to the graph, clearly stating what category is being compared.
 
-  Labels the y-axis so we know it shows average grades.
 
-▸ `plt.show()`
+▸ **`plt.ylabel('Average Grade')`**
+Labels the y-axis as "Average Grade".
 
-  Displays the bar chart.
 
-▸ Function Calls:
+▸ **`plt.xlabel(column)`**
+Labels the x-axis with the column name (e.g., Gender, Track, or Hometown).
 
-    plotter('Gender') ▸ Creates a bar chart of Average Grade by Gender.
 
-    plotter('Track') ▸ Creates a bar chart of Average Grade by Track.
+▸ **`plt.show()`**
+Displays the bar chart on the screen.
 
-    plotter('Hometown') ▸ Creates a bar chart of Average Grade by Hometown.
+
+▸ **Function Calls:**
+
+* `plotter('Gender')` → Creates a bar chart of **Average Grade by Gender**.
+* `plotter('Track')` → Creates a bar chart of **Average Grade by Track**.
+* `plotter('Hometown')` → Creates a bar chart of **Average Grade by Hometown**.
+
 
 **OUTPUT 4**
 
 
-<img width="503" height="527" alt="image" src="https://github.com/user-attachments/assets/feb68c59-0c6f-46c0-8698-c0e10b74d0b5" /> <img width="492" height="544" alt="image" src="https://github.com/user-attachments/assets/52a5d3e8-a6a4-4396-b320-7589f125d408" /> <img width="497" height="531" alt="image" src="https://github.com/user-attachments/assets/205ac13c-f5c3-4e4b-a91c-93f2539a5212" />
+<img width="509" height="546" alt="image" src="https://github.com/user-attachments/assets/ac29c614-c30c-4673-988b-a43706bda0fb" /><img width="520" height="552" alt="image" src="https://github.com/user-attachments/assets/cb4d4069-6333-490c-bf0e-76e16852db1f" /><img width="534" height="566" alt="image" src="https://github.com/user-attachments/assets/35bda54a-7461-4604-b2f7-5ff5a1651399" />
 
 
 
 **Does chosen track in college, gender, or hometown contributes to a higher average score?** 
-
-**1. Average Grades by Gender** 
+ 
+**1. Average Grades by Gender**
 
 From bar chart:
-- Female students `(81)` have a slightly higher average grade than Male students `(76)`.
+- Male students have a slightly higher average grade than Female students.
 
 ▸ This suggests that gender has some influence, with females performing a bit better overall.
 
-
-**2. Average Grades by Track** 
+**2. Average Grades by Track**
 
 From the bar chart:
-- Microelectronics students `(81)` have the highest average grades.
-- Communication students `(77)` come next.
-- Instrumentation students `(75)` have the lowest average grades.
-▸ Which indicates that the chosen track contributes to performance, with Microelectronics students tending to do better.
-
+- Communication students have the highest average grades.
+- Microelectronics students come next.
+- Instrumentation students have the lowest average grades.
+  
+▸ Which indicates that the chosen track contributes to performance, with Communication students tending to do better.
 
 **3. Average by Hometown**
-
+   
 From the bar chart:
-- Luzon students `(81)` score the highest.
-- Visayas students `(76)` are in the middle.
-- Mindanao students `(73)` have the lowest average.
-
+- Luzon students score the highest.
+- Visayas students are in the middle.
+- Mindanao students have the lowest average.
+  
 ▸ Which suggests that hometown plays a role, with Luzon students achieving slightly higher scores on average.
-
 
 
